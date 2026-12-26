@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Reach Out Support — دليل الموردين</title>
+<meta name="description" content="دليل موردي ومصانع: ابحث بالصنف أو المدينة، وكل مورد جنبه رقمه وزرار يتصل.">
+<meta name="theme-color" content="#ffffff">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Reach Out Support">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<style>
+:root{
+  --page:#ffffff; --raised:#f4efec; --ink:#251f21; --ink2:#585254; --hairline:#eae9ea; --teal:#73a89a;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--raised)}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans Arabic","Tahoma",Arial,sans-serif;
+  color:var(--ink); -webkit-text-size-adjust:100%;
+}
+.wrap{max-width:720px;margin:0 auto;background:var(--page);min-height:100vh;padding:0 20px 40px}
+@media(min-width:768px){.wrap{padding:0 36px 56px}}
+header.top{padding:26px 0 6px}
+.brand{display:flex;align-items:center;gap:10px}
+.brand img{width:34px;height:34px;border-radius:8px;object-fit:contain}
+h1{font-size:26px;line-height:34px;font-weight:600;margin:0;letter-spacing:-.01em}
+@media(min-width:768px){h1{font-size:32px;line-height:40px}}
+.sub{margin:2px 0 0;font-size:14px;line-height:22px;color:var(--ink2)}
+.fact{margin:10px 0 0;font-size:13px;line-height:20px;color:var(--teal);font-weight:600}
+.intro{margin:8px 0 0;font-size:14px;line-height:24px;color:var(--ink)}
+.search{margin:18px 0 0}
+.lbl{display:block;font-size:12px;line-height:20px;color:var(--ink2);margin:0 0 6px}
+input[type=search]{
+  width:100%;padding:14px 16px;font:inherit;font-size:16px;color:var(--ink);
+  background:var(--raised);border:1px solid var(--hairline);border-radius:6px;appearance:none;
+}
+input[type=search]:focus{outline:2px solid var(--teal);outline-offset:1px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0}
+.chip{
+  min-height:40px;padding:6px 14px;font:inherit;font-size:14px;line-height:20px;color:var(--ink);
+  background:var(--page);border:1px solid var(--hairline);border-radius:999px;cursor:pointer;
+}
+.chip[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff;font-weight:600}
+.chip .n{font-size:12px;opacity:.75;margin-inline-start:6px}
+.count{margin:12px 0 0;font-size:12px;line-height:20px;color:var(--ink2)}
+.group{margin:26px 0 0}
+.ghead{display:flex;align-items:baseline;justify-content:space-between;gap:10px;border-bottom:1px solid var(--hairline);padding-bottom:8px;margin-bottom:10px}
+.ghead h2{font-size:18px;line-height:26px;font-weight:600;margin:0}
+.ghead span{font-size:12px;color:var(--ink2)}
+ul.list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr;gap:10px}
+@media(min-width:768px){ul.list{grid-template-columns:1fr 1fr}}
+.card{border:1px solid var(--hairline);border-radius:10px;padding:14px}
+.top-row{display:flex;gap:8px;align-items:flex-start}
+.num{min-width:22px;text-align:center;font-size:12px;line-height:22px;color:var(--ink2)}
+.name{font-size:15px;line-height:22px;font-weight:600;margin:0}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 8px;padding-inline-start:30px}
+.tag{font-size:11px;line-height:18px;padding:2px 8px;border-radius:999px;background:var(--raised);color:var(--ink2);white-space:nowrap}
+.tag.kind{color:var(--ink)}
+.place{margin:0;padding-inline-start:30px;font-size:13px;line-height:21px}
+.place b{font-weight:600}
+.addr{margin:2px 0 0;padding-inline-start:30px;font-size:13px;line-height:21px;color:var(--ink2)}
+.actions{display:flex;flex-wrap:wrap;gap:8px;padding-inline-start:30px;margin-top:10px}
+.act{
+  display:inline-flex;align-items:center;min-height:40px;padding:8px 14px;font-size:14px;line-height:20px;
+  font-weight:600;text-decoration:none;color:var(--ink);border:1px solid var(--hairline);border-radius:6px;background:var(--page);
+}
+.act.call{color:var(--teal);border-color:var(--teal)}
+.links{display:flex;flex-wrap:wrap;gap:4px 14px;margin:8px 0 0;padding-inline-start:30px;font-size:12px;line-height:20px}
+.links a{color:var(--ink2);text-decoration:underline;text-underline-offset:2px;padding:6px 0}
+.empty{margin:18px 0 0;padding:16px;border-radius:10px;background:var(--raised);color:var(--ink2);font-size:14px;line-height:22px}
+.note{margin:26px 0 0;padding:16px;border-radius:10px;background:var(--raised);font-size:13px;line-height:22px}
+.note h3{margin:0 0 6px;font-size:14px}
+.foot{margin:22px 0 0;font-size:12px;line-height:20px;color:var(--ink2)}
+.install{display:none;margin:16px 0 0;padding:10px 14px;min-height:44px;font:inherit;font-size:14px;font-weight:600;color:#fff;background:var(--teal);border:0;border-radius:6px}
+.install.show{display:inline-block}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <img src="icon-192.png" alt="شعار Reach Out">
+      <h1>Reach Out Support</h1>
+    </div>
+    <p class="sub">دليل الموردين</p>
+    <p class="fact" id="fact"></p>
+    <p class="intro">اكتب الصنف اللي محتاجه أو اسم المدينة، أو نقي تصنيف، وكل مورد جنبه رقمه وزرار يتصل.</p>
+    <button class="install" id="install">ثبّت التطبيق على الشاشة</button>
+  </header>
+
+  <div class="search">
+    <label class="lbl" for="q">اكتب اسم الصنف أو المورد أو المدينة</label>
+    <input id="q" type="search" placeholder="مواسير، كابل، محبس، بلي، الجيزة…" autocomplete="off">
+  </div>
+
+  <p class="lbl" style="margin-top:14px">المحافظة</p>
+  <div class="chips" id="govs" role="group" aria-label="المحافظة"></div>
+
+  <p class="lbl" style="margin-top:14px">التصنيف</p>
+  <div class="chips" id="cats" role="group" aria-label="التصنيف"></div>
+
+  <p class="count" id="count"></p>
+  <div id="out"></div>
+
+  <div class="note" id="emptycats"></div>
+
+  <div class="note">
+    <h3>قبل ما تكلّم</h3>
+    الأرقام والعناوين جاية من مواقع الشركات نفسها أو من دليل مصانع، ولينك «المصدر» جنب كل مورد بيوديك على الصفحة اللي جبت منها الرقم.
+    أرقام المواسير والكابلات والمحابس اتأكدت في ٢٦ ديسمبر ٢٠٢٦، وباقي التصنيفات في ١٨ ديسمبر ٢٠٢٦.
+    أول سؤال في التليفون: «إنتوا بتصنّعوا ولا موزعين؟» واطلب السجل الصناعي وصور خط الإنتاج.
+  </div>
+
+  <p class="foot">الأرقام بتتغير. لو رقم ما ردّش، افتح لينك المصدر أو كلّم الشركة من موقعها.</p>
+</div>
+
+<script id="data" type="application/json">{"categories":[{"key":"pipes","label":"مواسير ولوازمها"},{"key":"cables","label":"كابلات وأسلاك"},{"key":"valves","label":"محابس"},{"key":"bearings","label":"محامل"},{"key":"belts","label":"سيور"},{"key":"motors","label":"مواتير"},{"key":"fluid","label":"هيدروليك وبنيوماتيك"},{"key":"electrical","label":"كهرباء ولوحات"},{"key":"tools","label":"عدد وأدوات"},{"key":"steel","label":"خامات وحديد"},{"key":"mro","label":"مهمات MRO تانية"}],"catKeywords":{"pipes":"مواسير ماسوره ماسورة بلاستيك ppr upvc بولي صلب ستانلس نحاس نحاسه لوازم وصلات كوع تي بلاستيكيه","cables":"كابل كابلات سلك اسلاك wire cable","valves":"محبس محابس بلف بلفات valve صمام صمامات","bearings":"بلي محامل رولمان bearing رولمانه","belts":"سير سيور belt conveyor","motors":"موتور ماتور مواتير محرك motor","fluid":"هيدروليك بنيومتيك نيوماتيك خرطوم خراطيم اسطوانه سلندر hose pneumatic hydraulic","electrical":"كهرباء لوحات لوحه بانل كنترول شيلد","tools":"عدد ادوات شاكوش مفتاح ورشه مخارط","steel":"حديد صاج خامات ستيل steel","mro":"فلاتر فلتر مسامير صواميل بولت لحام سيفتي امان احجار تجليخ صنفره مهمات"},"suppliers":[{"id":1,"name":"بى كى مصر","cat":"pipes","sub":"مواسير وقطع PPR و UPVC","kind":"مصنع","gov":"الجيزة","city":"الجيزة","address":"١ شارع الهرم","phones":[{"label":"0111 124 6777","tel":"+201111246777"}],"wa":"+201111246777","site":"https://www.bkcompanyeg.com","source":"https://www.bkcompanyeg.com/contact","checked":"٢٦ ديسمبر ٢٠٢٦"},{"id":2,"name":"المنيف للمواسير","cat":"pipes","sub":"مواسير ولوازم UPVC","kind":"مصنع","gov":"الجيزة","city":"٦ أكتوبر","address":"المنطقة الصناعية، منطقة المطورين E2","phones":[{"label":"0120 007 2720","tel":"+201200072720"}],"site":"https://www.almunifeg.com","source":"https://www.almunifeg.com/page/about-us/ar","checked":"٢٦ ديسمبر ٢٠٢٦"},{"id":3,"name":"الشرفين","cat":"pipes","sub":"مواسير ولوازم UPVC","kind":"مصنع","gov":"الجيزة","city":"المهندسين و٦ أكتوبر","address":"١٩٧أ ش امتداد ٢٦ يوليو، ميدان سفنكس، المهندسين · مصنع بالمنطقة الصناعية الرابعة، ٦ أكتوبر","phones":[{"label":"0110 188 0052","tel":"+201101880052"},{"label":"0110 188 0053","tel":"+201101880053"}],"site":"https://alsharefin.com","source":"https://alsharefin.com/","checked":"٢٦ ديسمبر ٢٠٢٦"},{"id":4,"name":"الأمين للمواسير","cat":"pipes","sub":"مواسير PPR و UPVC","kind":"مصنع","gov":"الجيزة","city":"المهندسين","address":"مكتب: ٣ ش ٢٦ يوليو، ميدان لبنان، المهندسين · مصانع في ٦ أكتوبر","phones":[{"label":"0128 330 8800","tel":"+201283308800"}],"site":"https://alaminforpipes.com","source":"https://alaminforpipes.com/","checked":"٢٦ ديسمبر ٢٠٢٦"},{"id":5,"name":"إيجيك EGIC","cat":"pipes","sub":"مواسير ووصلات PPR (Bänninger)","kind":"مصنع","gov":"القاهرة","city":"المنيل","address":"٥٣ ش المنيل","phones":[{"label":"19678","tel":"19678"}],"site":"https://www.egic.com.eg","source":"https://www.egic.com.eg/products/water-supply-solutions-plumbing-fitting/","checked":"٢٦ ديسمبر ٢٠٢٦"},{"id":6,"name":"النيل ٢٠٠٠","cat":"pipes","sub":"مواسير UPVC","kind":"مصنع","gov":"القاهرة","city":"الخلفاوي","address":"كورنيش النيل، الخلفاوي","phones":[{"label":"0100 259 3318","tel":"+201002593318"},{"label":"02 2196 0289","tel":"+20221960289"}],"site":"https://elnile2000.com","source":"https://elnile2000.com/","checked":"٢٦ ديسمبر ٢٠٢٦"},{"id":7,"name":"بينو بلاست","cat":"pipes","sub":"مواسير PPR-C","kind":"مصنع","gov":"القليوبية","city":"العبور","address":"المنطقة الصناعية A1، قطعة ٣، بلوك ١٣٠٠٢","phones":[{"label":"0128 397 8121","tel":"+201283978121"}],"wa":"+201283978121","site":"https://pino-plast.com","source":"https://pino-plast.com/ar/contact/","checked":"٢٦ ديسمبر ٢٠٢٦"},{"id":8,"name":"الأهرام للبلاستيك","cat":"pipes","sub":"مواسير UPVC و PPR","kind":"مصنع","gov":"القليوبية","city":"العبور","address":"فيلا ١، ش الثقافة، حي ٩","phones":[{"label":"0100 682 3790","tel":"+201006823790"}],"site":"http://www.alahram-ppr-upvc.com","source":"http://www.alahram-ppr-upvc.com/ar/contact-us/","checked":"٢٦ ديسمبر ٢٠٢٦"},{"id":9,"name":"ايجيبت ثيرم","cat":"pipes","sub":"مواسير ولوازم PPR","kind":"مصنع","gov":"القاهرة","city":"مدينة بدر","address":"المنطقة الصناعية الرابعة، قطعة ١٨","phones":[{"label":"0101 760 0176","tel":"+201017600176"}],"site":"https://egypttherm.com","source":"https://egypttherm.com/ar/about_us","checked":"٢٦ ديسمبر ٢٠٢٦"},{"id":10,"name":"شيلد بايب","cat":"pipes","sub":"مواسير صرف UPVC","kind":"مصنع","gov":"القاهرة","city":"مدينة بدر","address":"مصنع بمدينة بدر · مكتب في شيراتون ريزيدنس","phones":[{"label":"0100 313 2647","tel":"+201003132647"},{"label":"0115 858 6655","tel":"+201158586655"}],"site":"https://shieldpipe-eg.com","source":"https://shieldpipe-eg.com/","checked":"٢٦ ديسمبر ٢٠٢٦"},{"id":11,"name":"سيف النصر","cat":"pipes","sub":"مواسير UPVC و PPR","kind":"مصنع","gov":"الشرقية","city":"العاشر من رمضان","address":"المصنع الجديد بالعاشر من رمضان · ومصنع قديم ببرج العرب","phones":[{"label":"0121 277 7872","tel":"+201212777872"}],"site":"https://seif-pipes.com","source":"https://seif-pipes.com/ar/","checked":"٢٦ ديسمبر ٢٠٢٦"},{"id":12,"name":"دي بي بايبس (الشوربجي)","cat":"pipes","sub":"مواسير بولي إيثيلين و UPVC","kind":"مصنع","gov":"القليوبية","city":"قليوب","address":"مدينة قليوب، مركز قليوب","phones":[{"label":"0107 030 3070","tel":"+201070303070"}],"site":"https://elshorbagy-group.com","source":"https://elshorbagy-group.com/pipes.html","checked":"٢٦ ديسمبر ٢٠٢٦"},{"id":13,"name":"فيرست بايب","cat":"pipes","sub":"مواسير UPVC","kind":"مصنع","gov":"القاهرة","city":"القاهرة","address":"مكتب: ش السويس، قسم عمر بن الخطاب · مصنع بالعاشر من رمضان","phones":[{"label":"0111 000 2118","tel":"+201110002118"}],"site":"https://firstpipe.net","source":"https://firstpipe.net/","checked":"٢٦ ديسمبر ٢٠٢٦"},{"id":14,"name":"الأمل الشريف للبلاستيك","cat":"pipes","sub":"مواسير UPVC و PPR","kind":"مصنع","gov":"القاهرة","city":"مصر الجديدة","address":"٨ ش محمد تيمور، سانت فاطمة · مصنع بالعاشر من رمضان، منطقة A3","phones":[{"label":"15520","tel":"15520"}],"site":"https://www.alamalalsharif.com","source":"https://www.alamalalsharif.com/ar/contact-us/","checked":"٢٦ ديسمبر ٢٠٢٦"},{"id":15,"name":"النيل للمواسير","cat":"pipes","sub":"مواسير UPVC","kind":"مصنع","gov":"المنوفية","city":"مدينة السادات","address":"المنطقة الأولى، قطعة ٢٠ · ومصنع تاني ببني سويف الجديدة","phones":[{"label":"0120 766 6640","tel":"+201207666640"},{"label":"048 266 8201","tel":"+20482668201"}],"site":"https://elnilepipe.com","source":"https://elnilepipe.com/ar/home-base/","checked":"٢٦ ديسمبر ٢٠٢٦"},{"id":16,"name":"النصر لصناعة المواسير الصلب","cat":"pipes","sub":"مواسير صلب ولوازمها","kind":"مصنع","gov":"القاهرة","city":"جاردن سيتي","address":"٥ ش الطلمبات، جاردن سيتي","phones":[{"label":"02 2795 4833","tel":"+20227954833"},{"label":"02 2796 2079","tel":"+20227962079"}],"site":"https://ar.mih.eg","source":"https://ar.mih.eg/","checked":"٢٦ ديسمبر ٢٠٢٦"},{"id":17,"name":"IPIC للمواسير الحلزونية","cat":"pipes","sub":"مواسير صلب حلزونية","kind":"مصنع","gov":"القاهرة","city":"مصر الجديدة","address":"١٠٤ ش الحجاز · المصنع بالكيلو ١٤ طريق بورسعيد دمياط","phones":[{"label":"02 2777 3182","tel":"+20227773182"},{"label":"02 2777 3181","tel":"+20227773181"}],"site":"https://ipic-eg.com","source":"https://ipic-eg.com/eg/contact-us","checked":"٢٦ ديسمبر ٢٠٢٦"},{"id":18,"name":"تمسكو ستيل","cat":"pipes","sub":"مواسير وقطاعات صلب","kind":"مصنع","gov":"القليوبية","city":"قليوب","address":"وكالة التمساح، قليوب · ومصنع بمدينة السادات","phones":[{"label":"02 4213 0215","tel":"+20242130215"}],"site":"https://temsco-eg.com","source":"https://temsco-eg.com/contact-us/","checked":"٢٦ ديسمبر ٢٠٢٦"},{"id":19,"name":"جي سي بايبس","cat":"pipes","sub":"مواسير حديد دكتايل","kind":"مصنع","gov":"القاهرة","city":"العباسية","address":"٢٨ ش عبد الله محمد، المنطقة الصناعية بالعباسية · مصنع ببلبيس","phones":[{"label":"0102 803 5122","tel":"+201028035122"}],"site":"https://gcpipes.com","source":"https://gcpipes.com/contact-us/","checked":"٢٦ ديسمبر ٢٠٢٦"},{"id":20,"name":"روك ستيل","cat":"pipes","sub":"مواسير وألواح صلب","kind":"مصنع","gov":"القاهرة","city":"كورنيش النيل","address":"مكتب F6-D61 أركاديا مول، كورنيش النيل · مصانع ببني سويف","phones":[{"label":"0110 363 3771","tel":"+201103633771"},{"label":"0111 663 2635","tel":"+201116632635"}],"site":"https://rocksteel-eg.com","source":"https://rocksteel-eg.com/contact/","checked":"٢٦ ديسمبر ٢٠٢٦"},{"id":21,"name":"سمارت كوبر","cat":"pipes","sub":"مواسير نحاس","kind":"مصنع","gov":"الجيزة","city":"أبو رواش","address":"١٢٤ فدان، المنطقة الصناعية بأبو رواش · مكتب في تريفيوم الشيخ زايد","phones":[{"label":"15563","tel":"15563"}],"site":"https://smartcopper.com.eg","source":"https://smartcopper.com.eg/ar/contact-ar/","checked":"٢٦ ديسمبر ٢٠٢٦"},{"id":22,"name":"HSP Group","cat":"pipes","sub":"ألواح ومواسير نحاس","kind":"موزع","gov":"القاهرة","city":"كورنيش النيل","address":"١٣٥٥ كورنيش النيل، بجوار معهد ناصر","phones":[{"label":"0105 070 6562","tel":"+201050706562"},{"label":"0105 070 6564","tel":"+201050706564"}],"site":"https://hspgroupeg.com","source":"https://hspgroupeg.com/contact/","checked":"٢٦ ديسمبر ٢٠٢٦"},{"id":23,"name":"القاهرة للكابلات","cat":"cables","sub":"أسلاك وكابلات","kind":"مصنع","gov":"الجيزة","city":"المهندسين","address":"٤٩ ش جامعة الدول العربية","phones":[{"label":"0101 515 9915","tel":"+201015159915"}],"site":"https://cairocables.com","source":"https://cairocables.com/","checked":"٢٦ ديسمبر ٢٠٢٦"},{"id":24,"name":"ريماك للكابلات","cat":"cables","sub":"كابلات باور وكنترول","kind":"مصنع","gov":"الجيزة","city":"٦ أكتوبر","address":"المنطقة الصناعية، ٦ أكتوبر","phones":[{"label":"0114 665 5991","tel":"+201146655991"},{"label":"0114 324 1199","tel":"+201143241199"}],"site":"https://remaccables.com","source":"https://remaccables.com/ar/contact","checked":"٢٦ ديسمبر ٢٠٢٦"},{"id":25,"name":"المصرية للكابلات","cat":"cables","sub":"أسلاك وكابلات","kind":"مصنع","gov":"القاهرة","city":"العتبة","address":"فرعين بالعتبة","phones":[{"label":"02 2593 1600","tel":"+20225931600"},{"label":"0111 110 5337","tel":"+201111105337"}],"wa":"+201111105337","site":"https://www.egyptiancables.com","source":"https://www.egyptiancables.com/en/contact","checked":"٢٦ ديسمبر ٢٠٢٦"},{"id":26,"name":"كابلات مصر","cat":"cables","sub":"كابلات جهد عالي ومنخفض","kind":"مصنع","gov":"بني سويف","city":"بني سويف الجديدة","address":"المنطقة الصناعية، مدينة بني سويف الجديدة","phones":[{"label":"02 2313 7912","tel":"+20223137912"}],"site":"https://www.egyptcable.com","source":"https://www.egyptcable.com/arabic/home/","checked":"٢٦ ديسمبر ٢٠٢٦"},{"id":27,"name":"أتورك للكابلات","cat":"cables","sub":"أسلاك نحاس أحمر","kind":"مصنع","gov":"المنوفية","city":"مدينة السادات","address":"المنطقة الصناعية، مجمع المطورين","phones":[{"label":"0102 090 3621","tel":"+201020903621"}],"site":"https://www.atork-cables.com","source":"https://www.atork-cables.com/","checked":"٢٦ ديسمبر ٢٠٢٦"},{"id":28,"name":"أرب فالفس","cat":"valves","sub":"محابس صناعية","kind":"مصنع","gov":"الشرقية","city":"العاشر من رمضان","address":"المنطقة الصناعية ٣ (A2)","phones":[{"label":"055 441 2761","tel":"+20554412761"},{"label":"0109 074 7409","tel":"+201090747409"}],"site":"https://arabvalves.co","source":"https://arabvalves.co/pages/contact","checked":"٢٦ ديسمبر ٢٠٢٦"},{"id":29,"name":"سيرّا Sierra","cat":"valves","sub":"محابس صناعية","kind":"مصنع","gov":"القاهرة","city":"العباسية","address":"٢٨ ش عبد الله محمد، المنطقة الصناعية بالعباسية","phones":[{"label":"02 2467 3790","tel":"+20224673790"}],"site":"https://www.sierra-eg.com","source":"https://www.sierra-eg.com/contact-us/","checked":"٢٦ ديسمبر ٢٠٢٦"},{"id":30,"name":"العامة لمهمات المصانع","cat":"valves","sub":"محابس ومهمات مصانع","kind":"موزع","gov":"القاهرة","city":"وسط البلد","address":"٣١ ش عرابي، من ش رمسيس","phones":[{"label":"02 2576 5964","tel":"+20225765964"},{"label":"0101 626 5762","tel":"+201016265762"}],"site":"https://generalea.com","source":"https://generalea.com/ar/","checked":"٢٦ ديسمبر ٢٠٢٦"},{"id":31,"name":"Egy Gulf للصناعات الهندسية","cat":"bearings","sub":"رولمان بلي EZZ","kind":"مصنع","gov":"القاهرة","city":"المقطم","address":"٢٤ ش محمد شعبان، الحدابة الوسطى","phones":[{"label":"02 2724 3257","tel":"+20227243257"}],"site":"https://egygulf-eg.com","source":"https://egygulf-eg.com/index.php/about-us/","checked":"١٨ ديسمبر ٢٠٢٦"},{"id":32,"name":"ستار بلت","cat":"belts","sub":"سيور PVC و PU","kind":"مصنع","gov":"غير محدد","city":"المدينة الصناعية الأولى","phones":[{"label":"0101 107 4556","tel":"+201011074556"}],"site":"https://starbeltegy.com","source":"https://starbeltegy.com/","checked":"١٨ ديسمبر ٢٠٢٦"},{"id":33,"name":"Global Conveyor Technology","cat":"belts","sub":"سيور نقل كاوتش","kind":"مصنع","gov":"الجيزة","city":"أبو رواش","address":"كيلو ٢٨ طريق مصر إسكندرية الصحراوي، المنطقة الصناعية","phones":[{"label":"0100 066 1445","tel":"+201000661445"}],"site":"https://globalconveyor.net","source":"https://globalconveyor.net/","checked":"١٨ ديسمبر ٢٠٢٦"},{"id":34,"name":"A1 Tech","cat":"belts","sub":"سيور نقل حركة","kind":"مصنع","gov":"الجيزة","city":"أبو رواش","address":"المنطقة الصناعية","phones":[{"label":"0102 733 1881","tel":"+201027331881"}],"site":"https://www.a1tech.group","source":"https://www.a1tech.group/","checked":"١٨ ديسمبر ٢٠٢٦"},{"id":35,"name":"Machine Belt Technology","cat":"belts","sub":"أنظمة سيور ومناولة","kind":"مصنع","gov":"القاهرة","city":"وسط البلد","address":"١٢٧ ش رمسيس، الدور ٧، شقة ٥ (مكتب)","phones":[{"label":"02 4472 8648","tel":"+20244728648"},{"label":"0122 779 1678","tel":"+201227791678"}],"site":"https://machinebelt.net","source":"https://machinebelt.net/","checked":"١٨ ديسمبر ٢٠٢٦"},{"id":36,"name":"مجموعة داود","cat":"motors","sub":"موتورات كهربائية","kind":"مصنع","gov":"القاهرة","city":"وسط البلد","address":"١١ ش الشريفين","phones":[{"label":"02 2392 1550","tel":"+20223921550"}],"site":"https://daoudgroup.com","source":"https://daoudgroup.com/","checked":"١٨ ديسمبر ٢٠٢٦"},{"id":37,"name":"Egypt Advanced","cat":"fluid","sub":"خراطيم هيدروليك","kind":"مصنع","gov":"الشرقية","city":"العاشر من رمضان","address":"الصناعات الصغيرة C2 · فرع في ٢٢١٦ ش شبرا الخلفاوي","phones":[{"label":"0122 704 1444","tel":"+201227041444"},{"label":"0121 216 0501","tel":"+201212160501"}],"site":"https://egyrubber.com","source":"https://egyrubber.com/","checked":"١٨ ديسمبر ٢٠٢٦"},{"id":38,"name":"MH Modern Highline","cat":"fluid","sub":"خراطيم هيدروليك وفرامل","kind":"مصنع","gov":"الشرقية","city":"العاشر من رمضان","address":"مجمع إبداع E7، قطعة ١٢، المنطقة الصناعية","phones":[{"label":"0112 088 2928","tel":"+201120882928"}],"site":"https://www.mhhose.com","source":"https://www.mhhose.com/","checked":"١٨ ديسمبر ٢٠٢٦"},{"id":39,"name":"القاضي للخراطيم","cat":"fluid","sub":"خراطيم أوتومايتف وهيدروليك","kind":"مصنع","gov":"القاهرة","city":"جسر السويس","address":"المنطقة الصناعية، طريق مصر إسماعيلية الصحراوي","phones":[{"label":"02 2182 8670","tel":"+20221828670"},{"label":"0122 393 9285","tel":"+201223939285"}],"site":"https://www.elkadyhoses.com","source":"https://www.elkadyhoses.com/","checked":"١٨ ديسمبر ٢٠٢٦"},{"id":40,"name":"EMA Group","cat":"fluid","sub":"اسطوانات هيدروليك ونيوماتيك","kind":"مصنع","gov":"الشرقية","city":"العاشر من رمضان","address":"منطقة B4، قطعة ٧٤","phones":[{"label":"0111 435 0254","tel":"+201114350254"}],"site":"https://emagroup-eg.com","source":"https://emagroup-eg.com/","checked":"١٨ ديسمبر ٢٠٢٦"},{"id":41,"name":"نات ماتيك","cat":"fluid","sub":"بساتم ووحدات قدرة","kind":"مصنع","gov":"الشرقية","city":"العاشر من رمضان","address":"المنطقة الصناعية الثانية C2","phones":[{"label":"055 436 9373","tel":"+20554369373"},{"label":"0106 667 4023","tel":"+201066674023"}],"source":"https://140online.com/company/En/C606763/Nat%20Matic","checked":"٢٦ ديسمبر ٢٠٢٦"},{"id":42,"name":"فلتر ميلكو","cat":"mro","sub":"فلاتر صناعية","kind":"مصنع","gov":"المنوفية","city":"مدينة السادات","address":"مصنع السادات · مكتب في القاهرة","phones":[{"label":"0120 287 7222","tel":"+201202877222"}],"site":"https://filtermelco.com","source":"https://filtermelco.com/","checked":"١٨ ديسمبر ٢٠٢٦"},{"id":43,"name":"FAC للفلاتر","cat":"mro","sub":"فلاتر صناعية","kind":"مصنع","gov":"الإسكندرية","city":"برج العرب","address":"المنطقة الصناعية الثانية، ص.ب ٥٦","phones":[{"label":"0103 033 9111","tel":"+201030339111"},{"label":"03 459 1525","tel":"+2034591525"}],"site":"https://facfilter.net","source":"https://facfilter.net/","checked":"١٨ ديسمبر ٢٠٢٦"},{"id":44,"name":"فلتر المصدر","cat":"mro","sub":"فلاتر صناعية","kind":"مصنع","gov":"الشرقية","city":"العاشر من رمضان","address":"المنطقة الصناعية الثالثة A6 جنوب غرب","phones":[{"label":"0101 338 3891","tel":"+201013383891"}],"site":"https://filterelmasder.net","source":"https://filterelmasder.net/","checked":"١٨ ديسمبر ٢٠٢٦"},{"id":45,"name":"فالكون فلتر (Meifilter)","cat":"mro","sub":"فلاتر سيارات وصناعية","kind":"مصنع","gov":"المنوفية","city":"مدينة السادات","address":"بلوك ٨٣، منطقة المطورين","phones":[{"label":"0100 476 4454","tel":"+201004764454"},{"label":"0128 946 4725","tel":"+201289464725"}],"site":"https://meifilter.com","source":"https://meifilter.com/","checked":"١٨ ديسمبر ٢٠٢٦"},{"id":46,"name":"جابتك Gabtic","cat":"mro","sub":"فلاتر تكييف وهيپا","kind":"مصنع","gov":"الجيزة","city":"٦ أكتوبر","address":"١٧٧ ش سامح جادو، الحي المتميز","phones":[{"label":"0122 733 3514","tel":"+201227333514"},{"label":"02 3824 1940","tel":"+20238241940"}],"site":"https://www.gabtic.com","source":"https://www.gabtic.com/","checked":"١٨ ديسمبر ٢٠٢٦"},{"id":47,"name":"بيور لايف","cat":"mro","sub":"كارتريدج وأوعية ترشيح","kind":"مصنع","gov":"دمياط","city":"دمياط","address":"مصنع دمياط","phones":[{"label":"0105 040 7913","tel":"+201050407913"},{"label":"057 229 0057","tel":"+20572290057"}],"site":"https://purelife-filters.com","source":"https://purelife-filters.com/","checked":"١٨ ديسمبر ٢٠٢٦"},{"id":48,"name":"سويس سيفتي","cat":"mro","sub":"سيفتي شوز ومهمات أمان","kind":"مصنع","gov":"السويس","city":"السويس","address":"قطاع ٩، المنطقة الصناعية شمال غرب خليج السويس","phones":[{"label":"0100 348 9828","tel":"+201003489828"},{"label":"02 2516 6035","tel":"+20225166035"}],"site":"https://ssoegypt.com","source":"https://ssoegypt.com/","checked":"١٨ ديسمبر ٢٠٢٦"},{"id":49,"name":"ريتشي جروب","cat":"mro","sub":"سيفتي شوز وتصنيع للغير","kind":"مصنع","gov":"الشرقية","city":"العاشر من رمضان","address":"مصنع رقم ٧","phones":[{"label":"0103 477 2028","tel":"+201034772028"}],"site":"https://richie-eg.com","source":"https://richie-eg.com/","checked":"١٨ ديسمبر ٢٠٢٦"},{"id":50,"name":"الاتحاد للأحذية","cat":"mro","sub":"سيفتي شوز وبوتات PVC","kind":"مصنع","gov":"الشرقية","city":"بلبيس","address":"منطقة ٨، بساتين الإسماعيلية الصناعية، كيلو ٦ طريق مطار إنشاص","phones":[{"label":"0102 010 1822","tel":"+201020101822"}],"site":"https://el-etehad.com","source":"https://el-etehad.com/","checked":"١٨ ديسمبر ٢٠٢٦"},{"id":51,"name":"حلوان للآلات والمعدات (مصنع ٩٩٩)","cat":"tools","sub":"عدد يدوية وآلات ورش","kind":"مصنع","gov":"القاهرة","city":"حلوان","address":"امتداد ش المحطة، ص.ب ١١٧٢٦","phones":[{"label":"19827","tel":"19827"},{"label":"02 2555 2556","tel":"+20225552556"}],"site":"https://fact999.momp.gov.eg","source":"https://fact999.momp.gov.eg/","checked":"٢٦ ديسمبر ٢٠٢٦"},{"id":52,"name":"Egypt Bolt","cat":"mro","sub":"مسامير وبولتات","kind":"مصنع","gov":"الشرقية","city":"بلبيس","address":"المنطقة الصناعية ١٣، قطعة ١/١٢، بساتين الإسماعيلية","phones":[{"label":"0100 655 5014","tel":"+201006555014"},{"label":"0102 318 2230","tel":"+201023182230"}],"site":"https://egyptbolt.com","source":"https://egyptbolt.com/","checked":"١٨ ديسمبر ٢٠٢٦"},{"id":53,"name":"باسيس مصر","cat":"mro","sub":"مسامير وصواميل","kind":"مصنع","gov":"القاهرة","city":"مدينة بدر","address":"المنطقة الصناعية ٨٠٠ فدان، قطعة ٥٨","phones":[{"label":"0128 646 4888","tel":"+201286464888"}],"site":"https://passesegypt.com","source":"https://passesegypt.com/","checked":"١٨ ديسمبر ٢٠٢٦"},{"id":54,"name":"المصنع الفني للمسامير","cat":"mro","sub":"مسامير وصواميل","kind":"مصنع","gov":"القليوبية","city":"ميت نما","address":"طريق الإسكندرية الزراعي، خلف جراج لمعي عبد الشهيد","phones":[{"label":"0122 222 3002","tel":"+201222223002"},{"label":"0101 034 0500","tel":"+201010340500"}],"site":"https://technicalfactoryforbolts.com","source":"https://technicalfactoryforbolts.com/","checked":"١٨ ديسمبر ٢٠٢٦"},{"id":55,"name":"جنرال بولت","cat":"mro","sub":"مسامير وتشكيل معادن","kind":"مصنع","gov":"الشرقية","city":"العاشر من رمضان","address":"الأردنية، أمام موقف الأتوبيس","phones":[{"label":"0100 948 9000","tel":"+201009489000"}],"site":"https://generalbolts.com","source":"https://generalbolts.com/","checked":"١٨ ديسمبر ٢٠٢٦"},{"id":56,"name":"القادسية للصناعات الهندسية","cat":"mro","sub":"أقطاب وأسلاك لحام","kind":"مصنع","gov":"الشرقية","city":"العاشر من رمضان","address":"المنطقة الصناعية A1 · مكتب في ٩٩ ش السبك، مصر الجديدة","phones":[{"label":"0100 313 3358","tel":"+201003133358"}],"site":"https://kadesiawelding.com","source":"https://kadesiawelding.com/","checked":"١٨ ديسمبر ٢٠٢٦"},{"id":57,"name":"EACO للصنفرة","cat":"mro","sub":"أقراص قطع وتجليخ","kind":"مصنع","gov":"الإسكندرية","city":"برج العرب الجديدة","address":"المنطقة الصناعية الثانية (المصنع) · مكتب في الشيخ زايد","phones":[{"label":"0122 324 7640","tel":"+201223247640"},{"label":"02 3790 0635","tel":"+20237900635"}],"site":"https://egyptianabrasives.com","source":"https://egyptianabrasives.com/","checked":"١٨ ديسمبر ٢٠٢٦"},{"id":58,"name":"كروكو للأحجار","cat":"mro","sub":"أقراص قطع وتجليخ","kind":"مصنع","gov":"الشرقية","city":"بساتين الإسماعيلية","address":"المنطقة الصناعية، بساتين الإسماعيلية","phones":[{"label":"0100 105 0605","tel":"+201001050605"},{"label":"0101 504 7558","tel":"+201015047558"}],"site":"https://www.ecwt-eg.com","source":"https://www.ecwt-eg.com/contact","checked":"١٨ ديسمبر ٢٠٢٦"}]}</script>
+<script>
+(function(){
+  var D = JSON.parse(document.getElementById('data').textContent);
+  var ALL = D.suppliers, CATS = D.categories, KW = D.catKeywords;
+  var GOVS = [
+    {key:'all', label:'كل المحافظات'},
+    {key:'القاهرة', label:'القاهرة'},
+    {key:'الجيزة', label:'الجيزة'},
+    {key:'other', label:'محافظات تانية'}
+  ];
+  var q = '', cat = 'all', gov = 'all';
+
+  function norm(t){
+    return (t||'').toLowerCase()
+      .replace(/[\u064B-\u0652\u0670\u0640]/g,'')
+      .replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي')
+      .replace(/\s+/g,' ').trim();
+  }
+  function hay(s){
+    return norm([s.name, s.sub, KW[s.cat]||'', s.city, s.address||'', s.gov, s.kind, s.site||''].join(' '));
+  }
+  function inGov(s){
+    if (gov==='all') return true;
+    if (gov==='other') return s.gov!=='القاهرة' && s.gov!=='الجيزة';
+    return s.gov===gov;
+  }
+  function siteLabel(u){ return (u||'').replace(/^https?:\/\/(www\.)?/,'').replace(/\/$/,''); }
+  function el(tag, cls, text){
+    var e=document.createElement(tag);
+    if(cls) e.className=cls;
+    if(text!==undefined) e.textContent=text;
+    return e;
+  }
+  function card(s){
+    var li=el('li','card');
+    var top=el('div','top-row');
+    top.appendChild(el('span','num',String(s.id)));
+    top.appendChild(el('h3','name',s.name));
+    li.appendChild(top);
+    var tags=el('div','tags');
+    tags.appendChild(el('span','tag kind',s.kind));
+    tags.appendChild(el('span','tag',s.sub));
+    li.appendChild(tags);
+    var place=el('p','place');
+    var b=el('b',null,s.city); place.appendChild(b);
+    if(s.gov!=='غير محدد' && s.gov!==s.city) place.appendChild(document.createTextNode('، '+s.gov));
+    li.appendChild(place);
+    if(s.address) li.appendChild(el('p','addr',s.address));
+    var acts=el('div','actions');
+    s.phones.forEach(function(p){
+      var a=el('a','act call'); a.href='tel:'+p.tel;
+      var sp=el('span',null,p.label); sp.setAttribute('dir','ltr'); a.appendChild(sp);
+      acts.appendChild(a);
+    });
+    if(s.wa){ var w=el('a','act','واتساب'); w.href='https://wa.me/'+s.wa.replace(/[^0-9]/g,''); w.target='_blank'; w.rel='noreferrer'; acts.appendChild(w); }
+    li.appendChild(acts);
+    var links=el('p','links');
+    if(s.site){ var a2=el('a',null,siteLabel(s.site)); a2.href=s.site; a2.target='_blank'; a2.rel='noreferrer'; a2.setAttribute('dir','ltr'); links.appendChild(a2); }
+    var a3=el('a',null,'المصدر'); a3.href=s.source; a3.target='_blank'; a3.rel='noreferrer'; links.appendChild(a3);
+    li.appendChild(links);
+    return li;
+  }
+  function render(){
+    var byGov = ALL.filter(inGov);
+    var byCat = byGov.filter(function(s){ return cat==='all' || s.cat===cat; });
+    var needle = norm(q);
+    var res = byCat;
+    if(needle){
+      var words = needle.split(' ').filter(Boolean);
+      res = byCat.filter(function(s){
+        var h = hay(s);
+        return words.every(function(w){ return h.indexOf(w) >= 0; });
+      });
+    }
+    document.getElementById('count').textContent =
+      res.length===ALL.length ? ('كل الـ'+ALL.length+' مورد') : (res.length+' من '+byGov.length+' مورد');
+
+    var out=document.getElementById('out');
+    out.innerHTML='';
+    if(!res.length){
+      out.appendChild(el('div','empty','مفيش مورد مطابق لـ«'+(q||'')+'» في الفلتر ده. جرّب كلمة أقصر، أو اختار «كل المحافظات» و«الكل».'));
+    } else {
+      CATS.forEach(function(c){
+        var items = res.filter(function(s){ return s.cat===c.key; });
+        if(!items.length) return;
+        var g=el('section','group');
+        var gh=el('div','ghead');
+        gh.appendChild(el('h2',null,c.label));
+        gh.appendChild(el('span',null,items.length+' مورد'));
+        g.appendChild(gh);
+        var ul=el('ul','list');
+        items.forEach(function(s){ ul.appendChild(card(s)); });
+        g.appendChild(ul);
+        out.appendChild(g);
+      });
+    }
+
+    // empty categories (within current governorate)
+    var emptyCats = CATS.filter(function(c){
+      return !byGov.some(function(s){ return s.cat===c.key; });
+    });
+    var box = document.getElementById('emptycats');
+    if(emptyCats.length){
+      box.style.display='';
+      box.innerHTML='';
+      box.appendChild(el('h3',null,'تصنيفات لسه فاضية'));
+      box.appendChild(document.createTextNode('بنتعبّيها على دفعات: '+emptyCats.map(function(c){return c.label;}).join('، ')+' — لسه مفيش فيها مورد برقم متأكد منه.'));
+    } else { box.style.display='none'; }
+
+    // chips state
+    Array.prototype.forEach.call(document.querySelectorAll('#cats .chip'), function(btn){
+      btn.setAttribute('aria-pressed', String(btn.getAttribute('data-key')===cat));
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('#govs .chip'), function(btn){
+      btn.setAttribute('aria-pressed', String(btn.getAttribute('data-key')===gov));
+    });
+  }
+  function chipRow(container, items, current, onPick){
+    container.innerHTML='';
+    items.forEach(function(it){
+      var b=el('button','chip',it.label);
+      b.type='button'; b.setAttribute('data-key', it.key);
+      b.setAttribute('aria-pressed', String(it.key===current));
+      if(it.count!==undefined){ var n=el('span','n',String(it.count)); b.appendChild(n); }
+      b.addEventListener('click', function(){ onPick(it.key); });
+      container.appendChild(b);
+    });
+  }
+  function paintChips(){
+    var byGov = ALL.filter(inGov);
+    var govItems = GOVS.map(function(g){ return {key:g.key, label:g.label}; });
+    var catItems = [{key:'all', label:'الكل', count: byGov.length}].concat(CATS.map(function(c){
+      return {key:c.key, label:c.label, count: byGov.filter(function(s){return s.cat===c.key;}).length};
+    }));
+    chipRow(document.getElementById('govs'), govItems, gov, function(k){ gov=k; paintChips(); render(); });
+    chipRow(document.getElementById('cats'), catItems, cat, function(k){ cat=k; render(); });
+  }
+
+  document.getElementById('fact').textContent = ALL.length + ' مورد · أرقام متأكد منها من المصدر';
+  document.getElementById('q').addEventListener('input', function(e){ q=e.target.value; render(); });
+  paintChips();
+  render();
+
+  // install prompt
+  var deferred=null, btn=document.getElementById('install');
+  window.addEventListener('beforeinstallprompt', function(e){
+    e.preventDefault(); deferred=e; btn.classList.add('show');
+  });
+  btn.addEventListener('click', function(){
+    if(!deferred) return;
+    deferred.prompt();
+    deferred.userChoice.then(function(){ deferred=null; btn.classList.remove('show'); });
+  });
+  window.addEventListener('appinstalled', function(){ btn.classList.remove('show'); });
+
+  if('serviceWorker' in navigator){
+    window.addEventListener('load', function(){
+      navigator.serviceWorker.register('sw.js').catch(function(){});
+    });
+  }
+})();
+</script>
+</body>
+</html>
