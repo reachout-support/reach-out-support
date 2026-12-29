@@ -46,6 +46,7 @@ input[type=search]:focus{outline:2px solid var(--teal);outline-offset:1px}
 }
 .ex button:hover{border-color:var(--teal);color:var(--ink)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0}
+.qrow{display:flex;align-items:center;gap:8px;margin:14px 0 0}
 .chip{
   min-height:40px;padding:6px 14px;font:inherit;font-size:14px;line-height:20px;color:var(--ink);
   background:var(--page);border:1px solid var(--hairline);border-radius:999px;cursor:pointer;
@@ -128,6 +129,12 @@ details.more ul.list{margin-top:10px}
   </div>
 
   <div id="match"></div>
+
+  <div class="qrow">
+    <span class="lbl" style="margin:0">الترتيب:</span>
+    <div class="chips" id="quick" role="group" aria-label="ترتيب النتايج"></div>
+  </div>
+
   <p class="count" id="count"></p>
   <div id="out"></div>
 
@@ -164,7 +171,27 @@ details.more ul.list{margin-top:10px}
     {key:'other', label:'محافظات تانية'}
   ];
   var EXAMPLES = ['Bearing SKF 6205','Cable tie 4.8x500 UV','Contactor Schneider 25A','Safety shoes'];
-  var q = '', cat = 'all', gov = 'all';
+  var q = '', cat = 'all', gov = 'all', dtFirst = true;
+  var DOWNTOWN = ['وسط البلد','العتبه','عابدين','قصر النيل','التوفيقيه','الموسكي','الازبكيه'];
+  function tier(s){
+    if(DOWNTOWN.indexOf(norm(s.city)) >= 0) return 0;
+    if(s.gov === 'القاهرة') return 1;
+    if(s.gov === 'الجيزة') return 2;
+    return 3;
+  }
+  function byArea(a,b){
+    var t = tier(a) - tier(b);
+    return t !== 0 ? t : (a.id - b.id);
+  }
+  function sortSure(list){
+    var RANK = {verified:0, brand:1, sub:2};
+    list.sort(function(a,b){
+      if(dtFirst){ var t = tier(a.s) - tier(b.s); if(t !== 0) return t; }
+      var r = (RANK[a.kind] === undefined ? 3 : RANK[a.kind]) - (RANK[b.kind] === undefined ? 3 : RANK[b.kind]);
+      return r !== 0 ? r : (a.s.id - b.s.id);
+    });
+    return list;
+  }
 
   function norm(t){
     return (t||'').toLowerCase()
@@ -335,11 +362,12 @@ details.more ul.list{margin-top:10px}
       });
     }
 
+    sortSure(sure);
     var maybe = [];
     if(item){
       maybe = catList.filter(function(s){
         return !seen[s.id] && item.cats.indexOf(s.cat) >= 0;
-      }).sort(function(a,b){ return a.id - b.id; });
+      }).sort(dtFirst ? byArea : function(a,b){ return a.id - b.id; });
     }
 
     var out = document.getElementById('out');
@@ -350,6 +378,7 @@ details.more ul.list{margin-top:10px}
       countEl.textContent = catList.length===ALL.length ? ('كل الـ'+ALL.length+' مورد') : (catList.length+' من '+govList.length+' مورد');
       var groups = {};
       catList.forEach(function(s){ (groups[s.cat] = groups[s.cat] || []).push(s); });
+      Object.keys(groups).forEach(function(k){ groups[k].sort(byArea); });
       CATS.forEach(function(c){
         var items = groups[c.key];
         if(!items || !items.length) return;
@@ -425,6 +454,7 @@ details.more ul.list{margin-top:10px}
     var govLabel = (GOVS.filter(function(g){ return g.key===gov; })[0] || {}).label || 'كل المحافظات';
     var catTxt = cat==='all' ? 'كل التصنيفات' : catLabel(cat);
     document.getElementById('fsum').textContent = 'فلترة: ' + govLabel + ' · ' + catTxt;
+    document.getElementById('dt').setAttribute('aria-pressed', String(dtFirst));
 
     Array.prototype.forEach.call(document.querySelectorAll('#cats .chip'), function(btn){
       btn.setAttribute('aria-pressed', String(btn.getAttribute('data-key')===cat));
@@ -459,6 +489,12 @@ details.more ul.list{margin-top:10px}
     chipRow(document.getElementById('govs'), govItems, gov, function(k){ gov=k; paintChips(); render(); });
     chipRow(document.getElementById('cats'), catItems, cat, function(k){ cat=k; render(); });
   }
+
+  var dtBtn = el('button','chip','وسط البلد الأول');
+  dtBtn.type = 'button';
+  dtBtn.id = 'dt';
+  dtBtn.addEventListener('click', function(){ dtFirst = !dtFirst; render(); });
+  document.getElementById('quick').appendChild(dtBtn);
 
   var exBox = document.getElementById('ex');
   EXAMPLES.forEach(function(t){
